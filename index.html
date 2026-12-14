@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite Safari do Kalleb</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+    .player-box {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .btn-som {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 10;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="player-box">
+    <video id="conviteVideo" src="video_1.mp4" autoplay muted playsinline loop controls></video>
+    <button class="btn-som" id="btnSom" type="button">Ativar som</button>
+  </div>
+
+  <script>
+    const video = document.getElementById('conviteVideo');
+    const btnSom = document.getElementById('btnSom');
+
+    video.play().catch(() => {});
+
+    btnSom.addEventListener('click', () => {
+      video.muted = false;
+      video.play();
+      btnSom.textContent = 'Som ligado';
+    });
+  </script>
+</body>
+</html>
